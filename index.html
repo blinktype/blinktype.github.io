@@ -169,7 +169,11 @@
   .last { --at: 104% 40%; --tall: 150%; --faint: 0.05; padding: 104px 0 0; }
   .last h2 { font-size: clamp(2.2rem, 5.4vw, 4rem); letter-spacing: -0.045em; }
   .foot { margin-top: 96px; }
-  .foot div { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 24px 0 32px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.95rem; }
+  .foot div { display: flex; flex-wrap: wrap; gap: 12px 26px; padding: 24px 0 32px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.95rem; }
+
+  /* Taller to tap, with the text where it was. */
+  .foot a, .mail { margin: -6px 0; padding: 6px 0; }
+  .mail { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   @media (max-width: 1000px) { .wide { grid-template-columns: minmax(0, 1fr) 380px; gap: 44px; padding-inline: 44px; } }
   @media (max-width: 860px) {
@@ -398,7 +402,7 @@ Sam</textarea>
   <div class="wrap foot">
     <div>
       <a href="https://blinktype.github.io/privacy/">Privacy policy</a>
-      <a href="mailto:blinktype.support@gmail.com">blinktype.support@gmail.com</a>
+      <button type="button" class="mail" hidden>Show support email</button>
     </div>
   </div>
 </footer>
@@ -589,6 +593,17 @@ Sam</textarea>
         event.preventDefault();
         navigator.share({ title: document.title, url: 'https://blinktype.github.io/' }).catch(function () {});
       });
+    });
+
+    // Bots collect addresses from pages, so this one is put together only when someone asks for it.
+    var mail = document.querySelector('.mail');
+    mail.hidden = false;
+    mail.addEventListener('click', function () {
+      var link = document.createElement('a');
+      link.textContent = ['blinktype.support', 'gmail.com'].join(String.fromCharCode(64));
+      link.href = 'mailto:' + link.textContent;
+      mail.replaceWith(link);
+      link.focus();
     });
 
     // The demo waits until it can be seen, and the last cursor does too.
