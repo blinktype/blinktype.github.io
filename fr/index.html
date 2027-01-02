@@ -48,7 +48,7 @@
   <div class="wrap hero">
     <div class="intro">
       <h1>Un text expander pour vos réponses de tous les <span class="end">jours<i class="cursor blink"></i></span></h1>
-      <p class="lead">Tapez un raccourci comme <span class="word">/ty</span>, appuyez sur Espace, et la réponse complète apparaît dans le champ où vous êtes déjà : Gmail, Google Docs, LinkedIn, centres d’assistance, chats et formulaires.</p>
+      <p class="lead">Tapez un raccourci comme <span class="word">/ty</span>, appuyez sur Espace, et la réponse complète apparaît dans le champ où vous êtes déjà. Il peut même récupérer le nom et le numéro de ticket sur la page. Gmail, Google Docs, LinkedIn, centres d’assistance, chats et formulaires.</p>
     </div>
     <div class="act">
       <div class="gets">
@@ -104,6 +104,30 @@ Sam</textarea>
             <source srcset="../images/menu-fr-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="../images/menu-fr.webp" width="1300" height="660" alt="Un champ de réponse où /t a été tapé. Une liste sous le curseur propose les raccourcis qui conviennent, avec le début de chaque texte.">
           </picture>
+        </div>
+      </div>
+      <div class="feature flip">
+        <div class="say">
+          <h2>Il remplit les champs à partir de la page</h2>
+          <p>Le nom et le numéro de ticket sont déjà à l’écran. Indiquez une fois à BlinkType les mots qui les précèdent et qui les suivent, et votre raccourci les trouve ensuite tout seul.</p>
+          <p>S’il trouve tous les champs, la réponse terminée est insérée directement. Sinon, une petite fiche vous demande le reste.</p>
+        </div>
+        <div class="panel read marked">
+          <ol>
+            <li>
+              <h3>1. Sur la page</h3>
+              <p>Client : <mark>Maya</mark><br>Ticket : <mark>HD-4821</mark><br>Statut : Ouvert</p>
+            </li>
+            <li>
+              <h3>2. Dans votre modèle, une seule fois</h3>
+              <p class="slots"><b>Nom</b> <span><small>Texte qui la précède</small> Client :</span> <span><small>Texte qui la suit</small> Ticket :</span></p>
+              <p class="slots"><b>Numéro de ticket</b> <span><small>Texte qui la précède</small> Ticket :</span> <span><small>Texte qui la suit</small> Statut :</span></p>
+            </li>
+            <li>
+              <h3>3. Vous tapez <span class="word">/ticket</span> puis Espace</h3>
+              <p>Bonjour <mark>Maya</mark>, je m’occupe du ticket <mark>HD-4821</mark> et je vous réécris demain.</p>
+            </li>
+          </ol>
         </div>
       </div>
       <div class="feature wide">

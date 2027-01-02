@@ -51,7 +51,7 @@
   <div class="wrap hero">
     <div class="intro">
       <h1>A text expander for the replies you type every <span class="end">day<i class="cursor blink"></i></span></h1>
-      <p class="lead">Type a short word like <span class="word">/ty</span>, press Space, and the whole reply is there, in the box you are already using. Gmail, Google Docs, LinkedIn, help desks, chat and forms.</p>
+      <p class="lead">Type a short word like <span class="word">/ty</span>, press Space, and the whole reply is there, in the box you are already using. It can even pick the name and the ticket number off the page for you. Gmail, Google Docs, LinkedIn, help desks, chat and forms.</p>
     </div>
     <div class="act">
       <div class="gets">
@@ -107,6 +107,30 @@ Sam</textarea>
             <source srcset="images/menu-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="images/menu.webp" width="1300" height="660" alt="A reply box where /t has been typed. A list under the cursor offers /thanks, /ty and /ticket with the start of each text.">
           </picture>
+        </div>
+      </div>
+      <div class="feature flip">
+        <div class="say">
+          <h2>It fills in the blanks from the page</h2>
+          <p>The name and the ticket number are already on your screen. Tell BlinkType once which words come before and after them, and your shortcut finds them from then on.</p>
+          <p>If it finds every blank, the finished reply goes straight in. If not, a small card asks for the rest. <a href="email-templates-from-page/">How to set it up</a></p>
+        </div>
+        <div class="panel read marked">
+          <ol>
+            <li>
+              <h3>1. On the page</h3>
+              <p>Customer: <mark>Maya</mark><br>Ticket: <mark>HD-4821</mark><br>Status: Open</p>
+            </li>
+            <li>
+              <h3>2. In your template, once</h3>
+              <p class="slots"><b>Name</b> <span><small>Text before it</small> Customer:</span> <span><small>Text after it</small> Ticket:</span></p>
+              <p class="slots"><b>Ticket number</b> <span><small>Text before it</small> Ticket:</span> <span><small>Text after it</small> Status:</span></p>
+            </li>
+            <li>
+              <h3>3. You type <span class="word">/ticket</span> and press Space</h3>
+              <p>Hi <mark>Maya</mark>, I’m looking into ticket <mark>HD-4821</mark> and will write again tomorrow.</p>
+            </li>
+          </ol>
         </div>
       </div>
       <div class="feature wide">
@@ -230,6 +254,7 @@ Sam</textarea>
   </div>
   <div class="wrap foot">
     <div>
+      <a href="email-templates-from-page/">Templates that fill in from the page</a>
       <a href="text-expander-firefox/">Text expander for Firefox</a>
       <a href="text-expander-google-docs/">Text expander for Google Docs</a>
       <a href="https://blinktype.github.io/privacy/">Privacy policy</a>

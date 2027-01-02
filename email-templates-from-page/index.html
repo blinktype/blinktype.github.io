@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Templates That Fill In Names From the Page | BlinkType</title>
+<meta name="description" content="Set up an email template that reads the name, ticket number or invoice amount off the page you are on and writes it into your reply. No code. Free, for Chrome and Firefox.">
+<link rel="canonical" href="https://blinktype.github.io/email-templates-from-page/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BlinkType">
+<meta property="og:url" content="https://blinktype.github.io/email-templates-from-page/">
+<meta property="og:title" content="Email templates that fill themselves in from the page">
+<meta property="og:description" content="Set up an email template that reads the name, ticket number or invoice amount off the page you are on and writes it into your reply. No code. Free, for Chrome and Firefox.">
+<meta property="og:image" content="https://blinktype.github.io/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="night marked">
+  <div class="wrap top">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="34" height="34">BlinkType</a>
+    <nav aria-label="Site">
+      <a href="../#questions">Questions</a>
+      <a href="https://blinktype.github.io/privacy/">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap short">
+    <h1>Email templates that fill themselves in from the page</h1>
+    <p class="lead">The name, the order number, the amount due: they are on your screen, and you still copy them into every reply. A BlinkType template can find them for you.</p>
+    <div class="gets">
+      <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Femail-templates-from-page%2F">Send this page to my computer</a>
+      <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Add to Chrome</a>
+      <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Add to Firefox</a>
+    </div>
+    <p class="note on-phone">BlinkType runs on computers, not on phones.</p>
+    <p class="note">Free to install. Works without an account.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap guide">
+      <h2>How it works</h2>
+      <p>Say your help desk shows this next to every message:</p>
+      <p class="quote">Customer: <mark>Maya Chen</mark><br>Ticket: <mark>HD-4821</mark><br>Status: Open</p>
+      <p>The name changes each time. The words around it don’t: it always stands between “Customer:” and “Ticket:”. You tell BlinkType those two, and it takes whatever is between them.</p>
+
+      <h2>Set it up</h2>
+      <ol>
+        <li>In BlinkType, open <b>Presets</b> and choose <b>New preset</b>. A preset is a template with blanks.</li>
+        <li>Give it a name and a shortcut, such as <span class="word">/look</span>, and write the text. Put each blank in curly brackets: <span class="quote">Hi {customer}, I’m looking into ticket {ticket} and will write again tomorrow.</span></li>
+        <li>Under <b>Blanks</b>, open <b>Customer</b> and tick <b>Find this on the page</b>.</li>
+        <li>In <b>Text before it</b>, type <b>Customer:</b> and in <b>Text after it</b>, type <b>Ticket:</b></li>
+        <li>Do the same for <b>Ticket</b>, with <b>Ticket:</b> before it and <b>Status:</b> after it.</li>
+        <li>To check it, copy those lines from the page into the box below. BlinkType shows what it would fill in. Then save.</li>
+      </ol>
+      <picture>
+        <source srcset="../images/finder-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="../images/finder.webp" width="818" height="804" loading="lazy" alt="The settings of a blank called Ticket. Find this on the page is ticked, the text before it is Ticket: and the text after it is Status:. Below some pasted text it says: Would fill in: HD-4821.">
+      </picture>
+      <p>Now open a ticket, click into the reply, type <span class="word">/look</span> and press Space. Both blanks are found, so the finished reply goes straight in.</p>
+
+      <h2>When something is missing</h2>
+      <p>If a blank is not on the page, or you want to type one yourself, a small card opens. What was found is filled in already and marked <b>From page</b>, so you can check it and add the rest.</p>
+      <picture>
+        <source srcset="../images/found-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="../images/found.webp" width="840" height="942" loading="lazy" alt="A card with three fields. Customer and Ticket are filled in and marked From page. The third, Next step, is waiting for you.">
+      </picture>
+
+      <h2>More examples</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Examples">
+        <table>
+          <thead><tr><th scope="col">The page says</th><th scope="col">Text before it</th><th scope="col">Text after it</th><th scope="col">Fills in</th></tr></thead>
+          <tbody>
+            <tr><td>Ticket #4821 opened today</td><td>Ticket #</td><td>(empty)</td><td>4821</td></tr>
+            <tr><td>Candidate: Maya Chen Role: Designer</td><td>Candidate:</td><td>Role:</td><td>Maya Chen</td></tr>
+            <tr><td>Amount due: €240.00 Due date: 5 March</td><td>Amount due:</td><td>Due date:</td><td>€240.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li><b>The words must match exactly,</b> capitals and punctuation included. Copying them from the page is the safest way.</li>
+        <li><b>The first match counts.</b> If “Ticket:” is on the page more than once, use more of the words around the one you want.</li>
+        <li><b>With only the text before it, you get one word.</b> That suits a number. For a full name, fill in the text after it too.</li>
+        <li><b>It reads the page you are typing in,</b> not your other tabs. On some sites the reply box sits in a frame of its own, and then only that frame is read. Google Docs keeps its text hidden, so nothing can be found there.</li>
+        <li><b>The page stays private.</b> It is read only when you use a template that looks for something, and that happens inside your browser.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="night marked last">
+  <div class="wrap">
+    <h2>Write it once. Type it in a <span class="end">blink.<i class="cursor"></i></span></h2>
+    <div class="gets">
+      <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Femail-templates-from-page%2F">Send this page to my computer</a>
+      <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Add to Chrome</a>
+      <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Add to Firefox</a>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div>
+      <a href="../">About BlinkType</a>
+      <a href="../text-expander-firefox/">Text expander for Firefox</a>
+      <a href="../text-expander-google-docs/">Text expander for Google Docs</a>
+      <a href="https://blinktype.github.io/privacy/">Privacy policy</a>
+      <button type="button" class="mail" hidden>Show support email</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
