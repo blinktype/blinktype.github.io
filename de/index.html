@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbausteine für Chrome und Firefox, kostenlos: BlinkType</title>
+<meta name="description" content="Kostenloser Text Expander für Chrome, Firefox und Edge. Kürzel tippen, Leertaste drücken, und der ganze Textbaustein steht da: in Gmail, Google Docs und im Chat.">
+<link rel="canonical" href="https://blinktype.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://blinktype.github.io/">
+<link rel="alternate" hreflang="de" href="https://blinktype.github.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://blinktype.github.io/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlinkType">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://blinktype.github.io/de/">
+<meta property="og:title" content="BlinkType: Textbausteine für alles, was Sie täglich schreiben">
+<meta property="og:description" content="Kürzel tippen, Leertaste drücken, und die ganze Antwort steht da. Für Chrome und Firefox.">
+<meta property="og:image" content="https://blinktype.github.io/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="night marked">
+  <div class="wrap top">
+    <span class="brand"><img src="../icon.svg" alt="" width="34" height="34">BlinkType</span>
+    <nav aria-label="Website">
+      <a href="#questions">Fragen</a>
+      <a href="https://blinktype.github.io/privacy/" hreflang="en">Datenschutz</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Textbausteine für alles, was Sie täglich <span class="end">schreiben<i class="cursor blink"></i></span></h1>
+      <p class="lead">BlinkType ist ein Text Expander für den Browser. Tippen Sie ein Kürzel wie <span class="word">/ty</span>, drücken Sie die Leertaste, und der ganze Text steht da, wo Sie gerade schreiben: in Gmail, Google Docs, LinkedIn, im Helpdesk, im Chat oder in Formularen.</p>
+    </div>
+    <div class="act">
+      <div class="gets">
+        <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Fde%2F">Diese Seite an meinen Computer senden</a>
+        <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Zu Chrome hinzufügen</a>
+        <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Zu Firefox hinzufügen</a>
+      </div>
+      <p class="note on-phone">BlinkType läuft auf Computern, nicht auf Smartphones.</p>
+      <p class="note">Kostenlos installieren. Funktioniert ohne Konto. Was Sie speichern, bleibt in Ihrem Browser, solange Sie die Synchronisierung nicht einschalten.</p>
+    </div>
+    <div class="try" id="try">
+      <div class="strip">
+        <label for="reply">Probieren Sie es: <span class="word">/ty</span> und Leertaste.</label>
+        <button type="button" id="again"><span id="does">Nochmal</span><span class="hidden">: Vorführung</span></button>
+      </div>
+      <div class="sheet">
+        <div class="echo" id="echo" aria-hidden="true"></div>
+        <textarea id="reply" autocomplete="off" spellcheck="false">Hallo Maya,
+
+vielen Dank für Ihre Nachricht. Das mit der Lampe tut mir leid. Die neue Lampe geht am Dienstag in den Versand. Das Porto ist erstattet.
+
+Viele Grüße
+Sam</textarea>
+      </div>
+      <div class="under">
+        <div class="chips">
+          <span id="tap">Oder anklicken:</span>
+          <button class="word" type="button" data-word="/ty" aria-describedby="tap">/ty</button>
+          <button class="word" type="button" data-word="/ship" aria-describedby="tap">/ship</button>
+          <button class="word" type="button" data-word="/sig" aria-describedby="tap">/sig</button>
+        </div>
+        <div class="tally">
+          <p>Sie tippen <i id="keys-bar" style="width: 14%"></i> <b><span id="keys">18</span> Tasten</b></p>
+          <p>Maya liest <i id="chars-bar" style="width: 100%"></i> <b><span id="chars">153</span> Zeichen</b></p>
+        </div>
+        <p class="hidden" id="said" role="status"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="feature">
+        <div class="say">
+          <h2>Standardantworten, die beim Tippen erscheinen</h2>
+          <p>Nach dem ersten Buchstaben zeigt eine kurze Liste am Cursor, was passt. <kbd>Tab</kbd> nimmt den ersten Treffer.</p>
+          <p>Kürzel vergessen? Drücken Sie in einem Textfeld <kbd>Strg</kbd> <kbd>Umschalt</kbd> <kbd>.</kbd> und durchsuchen Sie alles, was Sie gespeichert haben. Auf dem Mac nehmen Sie Befehl statt Strg.</p>
+        </div>
+        <div class="panel menu marked">
+          <picture>
+            <source srcset="../images/menu-de-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="../images/menu-de.webp" width="1300" height="660" alt="Ein Antwortfeld, in dem /t getippt wurde. Eine Liste unter dem Cursor bietet passende Kürzel mit dem Anfang des jeweiligen Textes an.">
+          </picture>
+        </div>
+      </div>
+      <div class="feature wide">
+        <div class="say">
+          <h2>E-Mail-Vorlagen, die nur fragen, was sich ändert</h2>
+          <p>Lassen Sie in einer Vorlage Lücken, und eine kleine Karte fragt danach: ein Name, eine Ticketnummer, ein Datum, eine Auswahl aus einer Liste.</p>
+          <p>Haken Sie die Absätze an, die Sie brauchen, lassen Sie die anderen weg, und lesen Sie den fertigen Text, bevor er eingefügt wird.</p>
+        </div>
+        <picture>
+          <source srcset="../images/card-de-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../images/card-de.webp" width="1050" height="1340" loading="lazy" alt="Eine Karte mit dem Titel Ersatz schicken. Sie zeigt die fertige Antwort, zwei Absätze zum Anhaken und Felder für den Namen und den Tag.">
+        </picture>
+      </div>
+      <div class="feature flip">
+        <div class="say">
+          <h2>Eine Bibliothek für alle Ihre Textbausteine</h2>
+          <p>Ordnen Sie sie in Gruppen, sehen Sie, welche Sie am häufigsten nutzen, und beschränken Sie einzelne auf die Websites, auf die sie gehören.</p>
+          <p>Aus Versehen etwas geändert oder gelöscht? Frühere Versionen und automatische Sicherungen liegen in Ihrem Browser, sodass Sie es zurückholen können.</p>
+        </div>
+        <div class="panel rows marked">
+          <picture>
+            <source srcset="../images/library-de-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="../images/library-de.webp" width="1470" height="1153" loading="lazy" alt="Eine Liste gespeicherter Kürzel. Jede Zeile zeigt die Gruppe, den Anfang des Textes und wie oft er genutzt wurde. Eines ist auf eine Website beschränkt.">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Was BlinkType noch kann</h2>
+      <ul class="more">
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in">Versand <span class="blank">in 2 Arbeitstagen</span></p><p>Versand <b data-day>am Dienstag</b></p></div>
+          <h3>Datum, das sich selbst einträgt</h3>
+          <p>Setzen Sie das heutige Datum in einen Text oder eines in einigen Arbeitstagen.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in">Der Karton war eingedrückt und <span class="picked">die Lampe hat einen Riss</span>.</p><p>Sie schrieben: „die Lampe hat einen Riss“</p></div>
+          <h3>Zitiert, was Sie lesen</h3>
+          <p>Markieren Sie, was ein Kunde geschrieben hat, und tippen Sie ein Kürzel, das es in Ihrer Antwort zitiert.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="packs"><span>Support</span><span>Vertrieb</span><span>Recruiting</span><span>Projekt-Updates</span><span>Rechnungen</span><span>Termine</span><span>Unterricht</span></p></div>
+          <h3>Fertige Antworten</h3>
+          <p>Startpakete für Support, Vertrieb, Recruiting, Projekt-Updates, Rechnungen, Termine und Unterricht.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p>Ihre neue Lampe ist <b>unterwegs</b>.</p><ul><li><u>Paket verfolgen</u></li><li><b>Alten Karton</b> aufheben</li></ul></div>
+          <h3>Behält die Formatierung</h3>
+          <p>Fetter Text, Links und Listen, in Editoren, die das unterstützen.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in"><s>vielen Dank für Ihre Nachricht…</s></p><p><kbd>Rücktaste</kbd> &nbsp;<span class="word">/ty</span><i class="cursor"></i></p></div>
+          <h3>Mit einer Taste rückgängig</h3>
+          <p>Aus Versehen erweitert? Drücken Sie sofort die Rücktaste, und Ihr Kürzel steht wieder da.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="tongues"><span>Danke</span><span lang="en">Thank you</span><span lang="es">Gracias</span><span lang="fr">Merci</span><span lang="pt-BR">Obrigado</span></p></div>
+          <h3>Fünf Sprachen</h3>
+          <p>Deutsch, Englisch, Spanisch, Französisch und brasilianisches Portugiesisch.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="night safe">
+    <div class="wrap split">
+      <h2>Was Sie tippen, bleibt in Ihrem Browser</h2>
+      <div>
+        <p>BlinkType prüft das Wort vor dem Cursor, um zu sehen, ob es eines Ihrer Kürzel ist. Passwortfelder liest es nicht.</p>
+        <p>Damit ein Kürzel es zitieren kann, bleibt der zuletzt markierte Text eine Minute lang im Speicher dieses Tabs. Der Rest einer Seite wird nur für Funktionen gelesen, die Sie selbst nutzen, etwa eine Vorlage, die einen Wert von der Seite übernimmt. Wortvorschläge sind aus, bis Sie sie einschalten.</p>
+        <p>All das geschieht in Ihrem Browser. Es gibt keine Nutzungsanalyse und keine Werbung, und an den Autor von BlinkType wird nichts gesendet.</p>
+        <p><a href="https://blinktype.github.io/privacy/" hreflang="en">Datenschutzerklärung lesen (auf Englisch)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Fragen</h2>
+      <div class="asked">
+        <div>
+          <h3>Funktioniert es in Google Docs?</h3>
+          <p>Ja. Ein Kürzel wird direkt nach dem Tippen erweitert. Docs macht seinen Text nicht für Erweiterungen sichtbar, deshalb bleibt ein früher getipptes Kürzel stehen. Über die Suche können Sie trotzdem jeden Textbaustein einfügen.</p>
+        </div>
+        <div>
+          <h3>Kann ich meine Textbausteine aus einem anderen Programm mitnehmen?</h3>
+          <p>Ja, wenn es eine CSV-Datei exportieren kann. Wählen Sie auf der Seite „Textbausteine“ die Schaltfläche „Importieren“ und dann die Datei. Auch aus BlinkType können Sie Ihre ganze Bibliothek exportieren.</p>
+        </div>
+        <div>
+          <h3>In Slack und Notion öffnet / schon ein Menü. Stört sich das?</h3>
+          <p>Sie können zu ; oder einem anderen Zeichen wechseln, dann wird aus <span class="word">/ty</span> <span class="word">;ty</span>. Alle Ihre Kürzel ändern sich gemeinsam.</p>
+        </div>
+        <div>
+          <h3>Muss ich mich registrieren?</h3>
+          <p>BlinkType funktioniert ohne Konto. Möchten Sie dieselbe Bibliothek auf mehreren Computern, schalten Sie die Synchronisierung ein. Sie läuft über die Ihres Browsers.</p>
+        </div>
+        <div>
+          <h3>In welchen Browsern läuft es?</h3>
+          <p>In Chrome und Firefox auf dem Computer. Microsoft Edge kann es aus dem Chrome Web Store installieren.</p>
+        </div>
+        <div>
+          <h3>Ist es kostenlos?</h3>
+          <p>Ja. Sie können es installieren und nutzen, ohne zu bezahlen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="night marked last">
+  <div class="wrap">
+    <h2>Einmal schreiben. Im Nu <span class="end">getippt.<i class="cursor" id="last-cursor"></i></span></h2>
+    <div class="gets">
+      <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Fde%2F">Diese Seite an meinen Computer senden</a>
+      <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Zu Chrome hinzufügen</a>
+      <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Zu Firefox hinzufügen</a>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div>
+      <a href="https://blinktype.github.io/privacy/" hreflang="en">Datenschutzerklärung (auf Englisch)</a>
+      <button type="button" class="mail" hidden>Support-E-Mail anzeigen</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
