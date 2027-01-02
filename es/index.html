@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expansor de texto gratis para Chrome y Firefox: BlinkType</title>
+<meta name="description" content="Expansor de texto gratis para Chrome, Firefox y Edge. Escribe un atajo, pulsa Espacio y aparece tu respuesta predefinida o plantilla de correo, en Gmail, Google Docs y chats.">
+<link rel="canonical" href="https://blinktype.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://blinktype.github.io/">
+<link rel="alternate" hreflang="de" href="https://blinktype.github.io/de/">
+<link rel="alternate" hreflang="es" href="https://blinktype.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://blinktype.github.io/fr/">
+<link rel="alternate" hreflang="pt" href="https://blinktype.github.io/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://blinktype.github.io/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlinkType">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://blinktype.github.io/es/">
+<meta property="og:title" content="BlinkType: un expansor de texto para las respuestas de cada día">
+<meta property="og:description" content="Escribe un atajo, pulsa Espacio y aparece la respuesta completa. Para Chrome y Firefox.">
+<meta property="og:image" content="https://blinktype.github.io/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="night marked">
+  <div class="wrap top">
+    <span class="brand"><img src="../icon.svg" alt="" width="34" height="34">BlinkType</span>
+    <nav aria-label="Sitio">
+      <a href="#questions">Preguntas</a>
+      <a href="https://blinktype.github.io/privacy/" hreflang="en">Privacidad</a>
+      <details class="langs">
+        <summary>Español</summary>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Un expansor de texto para las respuestas de cada <span class="end">día<i class="cursor blink"></i></span></h1>
+      <p class="lead">Escribe un atajo como <span class="word">/ty</span>, pulsa Espacio y la respuesta completa aparece en el campo en el que ya estás: Gmail, Google Docs, LinkedIn, servicios de asistencia, chats y formularios.</p>
+    </div>
+    <div class="act">
+      <div class="gets">
+        <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Fes%2F">Enviar esta página a mi ordenador</a>
+        <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Añadir a Chrome</a>
+        <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Añadir a Firefox</a>
+      </div>
+      <p class="note on-phone">BlinkType funciona en ordenadores, no en móviles.</p>
+      <p class="note">Instalarlo es gratis. Funciona sin cuenta. Lo que guardas se queda en tu navegador salvo que actives la sincronización.</p>
+    </div>
+    <div class="try" id="try">
+      <div class="strip">
+        <label for="reply">Pruébalo: <span class="word">/ty</span> y Espacio.</label>
+        <button type="button" id="again"><span id="does">Repetir</span><span class="hidden"> la demostración</span></button>
+      </div>
+      <div class="sheet">
+        <div class="echo" id="echo" aria-hidden="true"></div>
+        <textarea id="reply" autocomplete="off" spellcheck="false">Hola, Maya:
+
+Gracias por escribirnos. Siento mucho lo de la lámpara. La nueva sale el martes. Ya te he devuelto los gastos de envío.
+
+Un saludo,
+Sam</textarea>
+      </div>
+      <div class="under">
+        <div class="chips">
+          <span id="tap">O pulsa uno:</span>
+          <button class="word" type="button" data-word="/ty" aria-describedby="tap">/ty</button>
+          <button class="word" type="button" data-word="/ship" aria-describedby="tap">/ship</button>
+          <button class="word" type="button" data-word="/sig" aria-describedby="tap">/sig</button>
+        </div>
+        <div class="tally">
+          <p>Pulsas <i id="keys-bar" style="width: 14%"></i> <b><span id="keys">18</span> teclas</b></p>
+          <p>Maya lee <i id="chars-bar" style="width: 100%"></i> <b><span id="chars">135</span> caracteres</b></p>
+        </div>
+        <p class="hidden" id="said" role="status"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="feature">
+        <div class="say">
+          <h2>Respuestas predefinidas que aparecen mientras escribes</h2>
+          <p>Tras la primera letra, una lista breve junto al cursor muestra lo que encaja. Pulsa <kbd>Tab</kbd> para elegir la primera opción.</p>
+          <p>¿No recuerdas el nombre? Pulsa <kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>.</kbd> en cualquier campo de texto para buscar en todo lo que has guardado. En Mac, usa Comando en lugar de Ctrl.</p>
+        </div>
+        <div class="panel menu marked">
+          <picture>
+            <source srcset="../images/menu-es-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="../images/menu-es.webp" width="1300" height="660" alt="Un campo de respuesta en el que se ha escrito /t. Una lista bajo el cursor ofrece los atajos que encajan, con el principio de cada texto.">
+          </picture>
+        </div>
+      </div>
+      <div class="feature wide">
+        <div class="say">
+          <h2>Plantillas de correo que solo preguntan lo que cambia</h2>
+          <p>Deja huecos en una plantilla y una pequeña tarjeta te pedirá cada uno: un nombre, un número de ticket, una fecha o una opción de una lista.</p>
+          <p>Marca los párrafos que quieras, deja fuera los demás y lee el texto terminado antes de insertarlo.</p>
+        </div>
+        <picture>
+          <source srcset="../images/card-es-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../images/card-es.webp" width="1050" height="1340" loading="lazy" alt="Una tarjeta titulada Enviar un reemplazo. Muestra la respuesta terminada, dos párrafos opcionales que se pueden marcar y campos para el nombre y la fecha.">
+        </picture>
+      </div>
+      <div class="feature flip">
+        <div class="say">
+          <h2>Una biblioteca para todos tus fragmentos</h2>
+          <p>Ordénalos en grupos, mira cuáles usas más y limita cualquiera de ellos a los sitios que le corresponden.</p>
+          <p>¿Has cambiado o eliminado algo sin querer? Las versiones anteriores y las copias de seguridad automáticas se guardan en tu navegador, así que puedes recuperarlo.</p>
+        </div>
+        <div class="panel rows marked">
+          <picture>
+            <source srcset="../images/library-es-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="../images/library-es.webp" width="1470" height="1153" loading="lazy" alt="Una lista de atajos guardados. Cada fila muestra su grupo, el principio del texto y cuántas veces se ha usado. Uno está limitado a un solo sitio.">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Qué más hace</h2>
+      <ul class="more">
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in">Sale <span class="blank">en 2 días laborables</span></p><p>Sale <b data-day>el martes</b></p></div>
+          <h3>Fechas que se rellenan solas</h3>
+          <p>Incluye en un texto la fecha de hoy o la de dentro de unos días laborables.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in">La caja llegó aplastada y <span class="picked">la lámpara está rota</span>.</p><p>Escribiste: «la lámpara está rota»</p></div>
+          <h3>Cita lo que lees</h3>
+          <p>Resalta lo que escribió un cliente y escribe un atajo que lo cite en tu respuesta.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="packs"><span>Soporte</span><span>Ventas</span><span>Selección</span><span>Proyectos</span><span>Facturación</span><span>Citas</span><span>Enseñanza</span></p></div>
+          <h3>Respuestas ya preparadas</h3>
+          <p>Paquetes de inicio para soporte, ventas, selección de personal, novedades de proyectos, facturación, citas y enseñanza.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p>Tu lámpara ya está <b>en camino</b>.</p><ul><li><u>Seguir el paquete</u></li><li>Guarda la <b>caja antigua</b></li></ul></div>
+          <h3>Conserva el formato</h3>
+          <p>Negritas, enlaces y listas, en los editores que los admiten.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="in"><s>Gracias por escribirnos…</s></p><p><kbd>Retroceso</kbd> &nbsp;<span class="word">/ty</span><i class="cursor"></i></p></div>
+          <h3>Se deshace con una tecla</h3>
+          <p>¿Se expandió sin querer? Pulsa Retroceso enseguida y tu atajo vuelve.</p>
+        </li>
+        <li>
+          <div class="stage" aria-hidden="true"><p class="tongues"><span>Gracias</span><span lang="en">Thank you</span><span lang="fr">Merci</span><span lang="de">Danke</span><span lang="pt-BR">Obrigado</span></p></div>
+          <h3>Cinco idiomas</h3>
+          <p>Español, inglés, francés, alemán y portugués de Brasil.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="night safe">
+    <div class="wrap split">
+      <h2>Lo que escribes se queda en tu navegador</h2>
+      <div>
+        <p>BlinkType mira la palabra que hay antes del cursor para saber si es uno de tus atajos. No lee los campos de contraseña.</p>
+        <p>Para que un atajo pueda citarlo, el último texto que resaltaste se guarda un minuto en la memoria de esa pestaña. El resto de una página solo se lee para funciones que tú decides usar, como una plantilla que toma un valor de ella. Las sugerencias de palabras están desactivadas hasta que las actives.</p>
+        <p>Todo eso ocurre dentro de tu navegador. No hay analíticas ni publicidad, y no se envía nada al autor de BlinkType.</p>
+        <p><a href="https://blinktype.github.io/privacy/" hreflang="en">Leer la política de privacidad (en inglés)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Preguntas</h2>
+      <div class="asked">
+        <div>
+          <h3>¿Funciona en Google Docs?</h3>
+          <p>Sí. Un atajo se expande justo después de escribirlo. Docs no muestra su texto a las extensiones, así que uno que escribiste antes se queda como está, pero siempre puedes insertar cualquier texto desde la búsqueda.</p>
+        </div>
+        <div>
+          <h3>¿Puedo traer mis textos desde otro expansor de texto?</h3>
+          <p>Sí, si puede exportar un archivo CSV. En la página Fragmentos, elige Importar y selecciona el archivo. También puedes exportar toda tu biblioteca desde BlinkType.</p>
+        </div>
+        <div>
+          <h3>La tecla / ya abre un menú en Slack y Notion. ¿Se molestarán?</h3>
+          <p>Puedes cambiar a ; o a otro carácter, y entonces <span class="word">/ty</span> pasa a ser <span class="word">;ty</span>. Todos tus atajos cambian a la vez.</p>
+        </div>
+        <div>
+          <h3>¿Tengo que registrarme?</h3>
+          <p>BlinkType funciona sin cuenta. Para tener la misma biblioteca en varios ordenadores, activa la sincronización: se hace mediante la de tu navegador.</p>
+        </div>
+        <div>
+          <h3>¿En qué navegadores funciona?</h3>
+          <p>En Chrome y Firefox, en el ordenador. Microsoft Edge puede instalarlo desde Chrome Web Store.</p>
+        </div>
+        <div>
+          <h3>¿Es gratis?</h3>
+          <p>Sí. Puedes instalarlo y empezar a usarlo sin pagar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="night marked last">
+  <div class="wrap">
+    <h2>Escríbelo una vez. Repítelo en un <span class="end">instante.<i class="cursor" id="last-cursor"></i></span></h2>
+    <div class="gets">
+      <a class="get send" href="mailto:?subject=BlinkType&amp;body=https%3A%2F%2Fblinktype.github.io%2Fes%2F">Enviar esta página a mi ordenador</a>
+      <a class="get chrome" href="https://chromewebstore.google.com/detail/blinktype-text-expander-s/doebpidfipidkdkkjobkpplfdbandnfm">Añadir a Chrome</a>
+      <a class="get firefox" href="https://addons.mozilla.org/firefox/addon/blinktype/">Añadir a Firefox</a>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div>
+      <a href="https://blinktype.github.io/privacy/" hreflang="en">Política de privacidad (en inglés)</a>
+      <button type="button" class="mail" hidden>Mostrar el correo de soporte</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

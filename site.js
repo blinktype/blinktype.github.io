@@ -26,36 +26,58 @@
   var demo = get('try');
   if (!demo) return;
 
-  var german = document.documentElement.lang === 'de';
-  var say = german ? {
-    replay: 'Nochmal', stop: 'Stopp', play: 'Start',
-    start: 'Hallo Maya,\n\n',
-    became: function (word, count) { return word + ' wurde zu ' + count + ' Zeichen.'; }
-  } : {
-    replay: 'Replay', stop: 'Stop', play: 'Play',
-    start: 'Hi Maya,\n\n',
-    became: function (word, count) { return word + ' became ' + count + ' characters.'; }
-  };
+  var lang = document.documentElement.lang;
+  // What the demo says, by the page's language. {day} is the day the lamp ships.
+  var say = {
+    en: {
+      replay: 'Replay', stop: 'Stop', play: 'Play', became: '{word} became {count} characters.',
+      day: 'on {day}', start: 'Hi Maya,\n\n',
+      '/ty': 'Thank you for writing, and I’m sorry about the lamp.',
+      '/ship': 'A new lamp ships {day}, and I’ve refunded the postage.',
+      '/sig': 'Best regards,\nSam'
+    },
+    de: {
+      replay: 'Nochmal', stop: 'Stopp', play: 'Start', became: '{word} wurde zu {count} Zeichen.',
+      day: 'am {day}', start: 'Hallo Maya,\n\n',
+      '/ty': 'vielen Dank für Ihre Nachricht. Das mit der Lampe tut mir leid.',
+      '/ship': 'Die neue Lampe geht {day}, in den Versand. Das Porto ist erstattet.',
+      '/sig': 'Viele Grüße\nSam'
+    },
+    es: {
+      replay: 'Repetir', stop: 'Parar', play: 'Ver', became: '{word} se convirtió en {count} caracteres.',
+      day: 'el {day}', start: 'Hola, Maya:\n\n',
+      '/ty': 'Gracias por escribirnos. Siento mucho lo de la lámpara.',
+      '/ship': 'La nueva sale {day}. Ya te he devuelto los gastos de envío.',
+      '/sig': 'Un saludo,\nSam'
+    },
+    'pt-BR': {
+      replay: 'Repetir', stop: 'Parar', play: 'Ver', became: '{word} virou {count} caracteres.',
+      day: 'na {day}', start: 'Olá, Maya!\n\n',
+      '/ty': 'Agradeço a mensagem e sinto muito pela luminária.',
+      '/ship': 'A nova será enviada {day}. O frete já foi reembolsado.',
+      '/sig': 'Atenciosamente,\nSam'
+    },
+    fr: {
+      replay: 'Revoir', stop: 'Arrêter', play: 'Lancer', became: '{word} est devenu {count} caractères.',
+      day: '{day}', start: 'Bonjour Maya,\n\n',
+      '/ty': 'Merci pour votre message, et toutes mes excuses pour la lampe.',
+      '/ship': 'La nouvelle part {day}. Les frais de port sont remboursés.',
+      '/sig': 'Cordialement,\nSam'
+    }
+  }[lang];
 
   // Two working days from now, as {{date:+2b}} gives in the extension.
   var day = new Date();
   for (var left = 2; left;) { day.setDate(day.getDate() + 1); if (day.getDay() % 6) left--; }
-  var region = german ? 'de-DE' : /^en\b/.test(navigator.language) ? navigator.language : 'en-GB';
-  var ships = (german ? 'am ' : 'on ') + day.toLocaleDateString(region, { weekday: 'long', day: 'numeric', month: 'long' }).replace('. ', '.\u00a0');
+  // English dates follow the visitor's own country.
+  var region = lang !== 'en' ? lang : /^en\b/.test(navigator.language) ? navigator.language : 'en-GB';
+  var ships = say.day.replace('{day}', day.toLocaleDateString(region, { weekday: 'long', day: 'numeric', month: 'long' }).replace('. ', '.\u00a0'));
   document.querySelector('[data-day]').textContent = ships;
 
   var box = get('reply'), echo = get('echo'), again = get('again'), does = get('does');
   var chips = document.querySelectorAll('[data-word]');
   var START = say.start;
-  var texts = german ? {
-    '/ty': 'vielen Dank für Ihre Nachricht. Das mit der Lampe tut mir leid.',
-    '/ship': 'Die neue Lampe geht ' + ships + ', in den Versand. Das Porto ist erstattet.',
-    '/sig': 'Viele Grüße\nSam'
-  } : {
-    '/ty': 'Thank you for writing, and I’m sorry about the lamp.',
-    '/ship': 'A new lamp ships ' + ships + ', and I’ve refunded the postage.',
-    '/sig': 'Best regards,\nSam'
-  };
+  var texts = { '/ty': say['/ty'], '/ship': say['/ship'].replace('{day}', ships), '/sig': say['/sig'] };
   // The reply it writes: each shortcut, with what is typed before it.
   var PARTS = [['', '/ty'], [' ', '/ship'], ['\n\n', '/sig']];
   var WHOLE = START + PARTS.map(function (part) { return part[0] + texts[part[1]]; }).join('');
@@ -99,7 +121,7 @@
     var from = at - typed[1].length - 1;
     box.setRangeText(text, from, at, 'end');
     paint(from, from + text.length, 'mark');
-    return say.became(typed[1], text.length);
+    return say.became.replace('{word}', typed[1]).replace('{count}', text.length);
   }
 
   function now(word) {

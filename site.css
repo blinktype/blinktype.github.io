@@ -49,6 +49,12 @@ header { --at: 104% 46%; --tall: 128%; --faint: 0.05; }
 .top nav { display: flex; gap: 22px; font-size: 0.95rem; }
 .top a { text-decoration: none; }
 .top a:hover { text-decoration: underline; }
+/* The other languages, behind the name of this one. */
+.langs { position: relative; }
+.langs summary { cursor: pointer; }
+.langs ul { position: absolute; z-index: 2; top: 100%; right: 0; margin-top: 8px; padding: 8px; border-radius: 12px; background: var(--surface); box-shadow: 0 18px 50px rgba(3, 6, 30, 0.5); list-style: none; }
+.night .langs li a { display: block; padding: 8px 16px; border-radius: 6px; color: var(--ink); white-space: nowrap; }
+.night .langs li a:focus-visible { outline-color: var(--link); }
 .hero { display: grid; grid-template: ". try" 1fr "intro try" "act try" ". try" 1fr / minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 64px; padding-top: 56px; padding-bottom: 88px; }
 .intro { grid-area: intro; }
 /* Above the shadow of the box, which falls on it where they are stacked. */
@@ -125,7 +131,7 @@ section { padding: 112px 0; }
 .more h3 { margin-top: 20px; }
 .more h3 + p { margin-top: 6px; color: var(--muted); }
 /* What it does, shown: what goes in above what comes out. */
-.stage { display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 148px; padding: 0 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); line-height: 1.45; }
+.stage { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 148px; padding: 12px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); line-height: 1.45; }
 .stage .in { color: var(--muted); font-size: 0.95rem; }
 .stage .blank { padding: 1px 8px; border-radius: 6px; background: var(--soft); color: var(--key); }
 .stage .picked { background: var(--lit); color: var(--ink); }
@@ -197,7 +203,7 @@ tbody th { font-weight: 650; }
   .tally p { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .tally i { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
   .tally p + p { margin-top: 10px; }
-  .stage { height: 128px; }
+  .stage { min-height: 128px; }
   .more, .asked { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .panel, .wide { border-radius: 22px; }
   .panel.menu { padding: 28px 0 4px 20px; }
